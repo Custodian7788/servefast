@@ -5,6 +5,7 @@ import { makeModule, makePanel } from "./module.js";
 import BlockTabs from "./BlockTabs.jsx";
 import { Article, Perspective } from "./Reader.jsx";
 import MapBlock from "./MapBlock.jsx";
+import NavMenu from "./NavMenu.jsx";
 import { loadModule, saveModule } from "./store.js";
 
 const KEY = "workspace";
@@ -134,9 +135,10 @@ export default function Screen() {
     <div className="h-screen w-full flex flex-col" style={{ backgroundColor: MAIN_BG, color: INK }}>
       {/* Modules */}
       <header
-        className="shrink-0 h-9 flex items-center gap-1 px-2 sm:px-3 border-b overflow-x-auto"
+        className="relative z-40 shrink-0 h-9 flex items-center gap-1 px-2 sm:px-3 border-b"
         style={{ borderColor: FRAME, backgroundColor: NAV_BG }}
       >
+        <div className="no-bar min-w-0 flex-1 flex items-center gap-1 overflow-x-auto">
         {space.modules.map((m) => {
           const active = m.id === space.currentId;
           return (
@@ -170,8 +172,9 @@ export default function Screen() {
           );
         })}
 
-        <span className="flex-1" />
+        </div>
 
+        <NavMenu />
       </header>
 
       <div className="flex-1 min-h-0 flex">
