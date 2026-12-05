@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { RotateCw, Rss } from "lucide-react";
+import { CandlestickChart, RotateCw, Rss } from "lucide-react";
 import { FRAME, INK, LINE, MAIN_BG, NAV_BG, ORANGE } from "../../theme.js";
 import { makeModule, makePanel } from "./module.js";
 import BlockTabs from "./BlockTabs.jsx";
@@ -217,6 +217,14 @@ export default function Screen() {
                       <Rss size={11} strokeWidth={2} />
                     </button>
                     <button
+                      onClick={() => status[p.id]?.openStocks?.()}
+                      className="shrink-0 hover:opacity-70"
+                      style={{ color: ORANGE, opacity: status[p.id]?.etfs ? 1 : 0.55 }}
+                      aria-label="Stocks"
+                    >
+                      <CandlestickChart size={11} strokeWidth={2} />
+                    </button>
+                    <button
                       onClick={() => status[p.id]?.refresh?.()}
                       disabled={status[p.id]?.pulling}
                       className="shrink-0 disabled:opacity-40 hover:opacity-70"
@@ -259,6 +267,8 @@ export default function Screen() {
                 }
                 autoPull={i === 0}
                 feeds={p.feeds || []}
+                etfs={p.etfs || []}
+                onEtfs={(etfs) => updatePanel(p.id, (panel) => ({ ...panel, etfs }))}
                 lastPull={p.lastPull}
                 read={p.lastRead || 0}
                 onPulled={(at, read) => updatePanel(p.id, (panel) => ({ ...panel, lastPull: at, lastRead: read }))}

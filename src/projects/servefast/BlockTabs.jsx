@@ -3,6 +3,7 @@ import { ChevronUp, ChevronDown } from "lucide-react";
 import { INK, LINE, ORANGE } from "../../theme.js";
 import { sinceLabel } from "./Story.jsx";
 import Sources from "./Sources.jsx";
+import Stocks from "./Stocks.jsx";
 
 // Four tabs per block. They start unnamed - you name them as the block takes
 // shape. The first one is the one wired to the feeds.
@@ -34,6 +35,8 @@ export default function BlockTabs({
   onView,
   autoPull = false,
   feeds = [],
+  etfs = [],
+  onEtfs,
   lastPull,
   read = 0,
   onFeeds,
@@ -43,6 +46,7 @@ export default function BlockTabs({
 }) {
   const [pulling, setPulling] = useState(false);
   const [showSources, setShowSources] = useState(false);
+  const [showStocks, setShowStocks] = useState(false);
   const [error, setError] = useState(null);
 
   // Which category you had chosen. Kept in the workspace, so a refresh lands
@@ -180,8 +184,15 @@ export default function BlockTabs({
 
   // The title row shows the state of play and holds the refresh.
   useEffect(() => {
-    onStatus?.({ pulling, lastPull, refresh: pull, openSources: () => setShowSources(true) });
-  }, [pulling, lastPull, feeds.length, all.length]);
+    onStatus?.({
+      pulling,
+      lastPull,
+      refresh: pull,
+      openSources: () => setShowSources(true),
+      openStocks: () => setShowStocks(true),
+      etfs: etfs.length,
+    });
+  }, [pulling, lastPull, feeds.length, etfs.length, all.length]);
 
   return (
     <div className="relative flex-1 min-h-0 flex flex-col">
@@ -192,6 +203,10 @@ export default function BlockTabs({
           onRemove={(url) => onFeeds(feeds.filter((f) => f !== url))}
           onClose={() => setShowSources(false)}
         />
+      )}
+
+      {showStocks && (
+        <Stocks picked={etfs} onPick={(list) => onEtfs?.(list)} onClose={() => setShowStocks(false)} />
       )}
 
       <div className="flex-1 min-h-0">
